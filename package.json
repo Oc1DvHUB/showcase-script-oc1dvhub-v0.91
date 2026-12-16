@@ -1,0 +1,7 @@
+{
+  "name": "oc1dvhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oc1DvHUB - showcase produk dengan login member, foto profil, dan backend Vercel + Upstash Redis",
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
+<title>Oc1DvHUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stroke: rgba(255,255,255,.18);
+  --ink:#eef2f7; --muted:#9aa3b2; --ok:#4ade80; --danger:#fb7185; --paid:#fbbf24;
+  --bg0:#07090e; --bg1:#0e121a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--ink);
+  font-family:"DM Sans",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255,255,255,.07), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255,255,255,.05), transparent 50%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  padding-bottom:60px;
+}
+a{color:inherit;text-decoration:none}
+main{max-width:880px;margin:0 auto;padding:0 16px 40px}
+
+.pn,.tl{
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 10px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  border-radius:14px;
+}
+.pn{padding:20px;margin-bottom:16px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;margin-bottom:18px;background:rgba(8,12,20,.55);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--stroke)}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Playfair Display",Georgia,serif;
+  font-size:15px;letter-spacing:.04em;margin-right:auto}
+.brand svg{width:20px;height:20px;color:var(--ink);flex:none}
+.menu-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:40}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;height:100%;width:min(280px,84vw);transform:translateX(-105%);
+  transition:transform .28s cubic-bezier(.2,.7,.2,1);z-index:50;padding:14px 12px 20px;
+  background:linear-gradient(180deg,rgba(18,22,32,.92),rgba(10,14,22,.95));
+  border-right:1px solid var(--stroke);backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);display:flex;flex-direction:column;gap:6px}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;
+  border-bottom:1px solid var(--stroke);margin-bottom:8px;font-family:"Playfair Display",Georgia,serif;font-size:14px}
+.drawer button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;
+  color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.drawer button:hover,.drawer button.on{background:rgba(255,255,255,.08);border-color:var(--stroke)}
+.drawer button svg{width:17px;height:17px;flex:none}
+
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;
+  border:1px solid var(--stroke);background:transparent;color:var(--ink);border-radius:10px;
+  font:inherit;font-weight:700;cursor:pointer}
+.b:hover{border-color:rgba(255,255,255,.4)}
+.b.k{background:linear-gradient(180deg,#f5f5f5,#d0d0d0);color:#0b0d12;border:0}
+.b.k:hover{opacity:.9}
+.b.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+input,textarea,select{width:100%;padding:11px 13px;border-radius:10px;
+  background:rgba(8,12,20,.55);border:1px solid var(--stroke);color:var(--ink);
+  font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:rgba(255,255,255,.4)}
+textarea{resize:vertical;min-height:70px}
+label{display:block;color:var(--muted);margin-bottom:6px;font-size:12px;font-weight:700}
+.opt{font-weight:400;opacity:.7}
+.fl{margin-bottom:14px}
+.hint{color:var(--muted);font-size:11.5px;margin-top:6px;line-height:1.5}
+
+.page{display:none}
+.page.on{display:block;animation:up .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ph{margin:14px 2px 16px}
+.ph h1{font-size:22px;letter-spacing:-.3px;font-weight:800}
+.ph p{color:var(--muted);font-size:12.5px;margin-top:4px}
+.dash-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* home */
+.hero{padding:34px 22px;text-align:center}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:24px;
+  letter-spacing:.03em;margin-bottom:10px}
+.hero p{color:var(--muted);font-size:13.5px;max-width:420px;margin:0 auto 20px}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{padding:14px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat span{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.on{color:#0b0d12;background:linear-gradient(180deg,#f5f5f5,#d0d0d0);border-color:transparent}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tl{display:flex;flex-direction:column;overflow:hidden}
+.thumb{aspect-ratio:4/3;background:rgba(255,255,255,.04);display:flex;align-items:center;
+  justify-content:center;color:var(--muted);font-size:11.5px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.tbody{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.cat-tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  color:var(--ink);background:rgba(255,255,255,.1);padding:3px 9px;border-radius:999px}
+.lic-tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+.lic-tag.free{color:#0b0d12;background:var(--ok)}
+.lic-tag.paid{color:#0b0d12;background:var(--paid)}
+.tl b{font-size:14.5px;font-weight:700;line-height:1.3}
+.tl p{color:var(--muted);font-size:12px;line-height:1.5;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat{display:flex;flex-wrap:wrap;gap:5px}
+.feat span{font-size:10px;color:var(--muted);border:1px solid var(--stroke);border-radius:7px;padding:2px 6px}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;gap:8px}
+.price{font-weight:800;font-size:13.5px;white-space:nowrap}
+.actions{display:flex;gap:6px}
+.icbtn{width:28px;height:28px;border-radius:8px;border:1px solid var(--stroke);
+  background:transparent;color:var(--muted);display:grid;place-items:center;font-size:12px;cursor:pointer;flex:none}
+.icbtn:hover{border-color:var(--danger);color:var(--danger)}
+.icbtn.edit:hover{border-color:var(--ink);color:var(--ink)}
+.icbtn.copy:hover{border-color:var(--ok);color:var(--ok)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 18px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-family:"Playfair Display",Georgia,serif;
+  font-size:16px;font-weight:400;margin-bottom:6px}
+
+/* developer akses */
+.dev-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.dev-grid{grid-template-columns:1fr 1fr}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lic-toggle{display:flex;gap:8px}
+.lic-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);color:var(--muted);font-weight:800;font-size:12.5px;cursor:pointer;text-align:center}
+.lic-btn.on.free{background:var(--ok);color:#0b0d12;border-color:transparent}
+.lic-btn.on.paid{background:var(--paid);color:#0b0d12;border-color:transparent}
+.upl{border:1.5px dashed var(--stroke);border-radius:12px;padding:16px;text-align:center;
+  cursor:pointer;color:var(--muted);font-size:12.5px}
+.upl:hover{border-color:rgba(255,255,255,.5)}
+.upl img{max-height:120px;margin:0 auto 8px;border-radius:8px}
+.raw-row{display:flex;gap:8px}
+.raw-row input{flex:1;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.dev-list{margin-top:18px}
+.dev-item{display:flex;gap:12px;align-items:flex-start;padding:12px;margin-bottom:10px}
+.dev-item .thumb{width:56px;height:56px;border-radius:10px;flex:none}
+.dev-item .info{flex:1;min-width:0}
+.dev-item .info b{font-size:13.5px}
+.dev-item .info p{color:var(--muted);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* pengaturan */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 4px;border-bottom:1px solid var(--stroke)}
+.set-row:last-child{border-bottom:0}
+.set-row b{font-size:13.5px;display:block}
+.set-row span{color:var(--muted);font-size:11.5px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+  background:linear-gradient(180deg,#f5f5f5,#d0d0d0);color:#0b0d12;padding:9px 16px;
+  border-radius:10px;font-weight:700;font-size:12.5px;opacity:0;pointer-events:none;
+  transition:.3s;z-index:70;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Oc1DvHUB update */
+.home-intro{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;align-items:stretch;margin-bottom:16px}
+.home-copy{padding:28px 24px;position:relative;overflow:hidden}
+.home-copy:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-85px;top:-105px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 68%);pointer-events:none}
+.eyebrow{font:700 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.home-copy h1{font:400 clamp(25px,5vw,38px) "Playfair Display",Georgia,serif;letter-spacing:.02em;line-height:1.12;margin-bottom:10px}
+.home-copy p{color:var(--muted);font-size:13px;line-height:1.65;max-width:480px;margin-bottom:18px}
+.home-side{padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
+.home-side .mini-label{font:700 10px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.12em}
+.home-side strong{font-size:25px;letter-spacing:-.04em}
+.home-side small{font-size:11px;color:var(--muted);line-height:1.5}
+.home-search{display:flex;gap:8px;margin:18px 0 10px}
+.home-search input{min-width:0}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 2px 12px}
+.home-section-head h2{font-size:16px;font-weight:800}
+.home-section-head p{font-size:11px;color:var(--muted);margin-top:4px}
+.home-section-head button{white-space:nowrap}
+.home-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.metric{padding:14px}
+.metric span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.metric b{display:block;font-size:20px;margin-top:5px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini-product{cursor:pointer;transition:transform .2s,border-color .2s}
+.mini-product:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+.mini-product .thumb{aspect-ratio:16/10}
+.mini-product .tbody{padding:10px}
+.mini-product b{font-size:12px}
+.search-tools{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:14px 0}
+.search-tools select{width:auto;min-width:105px}
+.icon-top{position:relative}
+.icon-top .dot{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--danger);border:1px solid #10141d}
+.detail-modal,.notice-modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}
+.detail-modal.on,.notice-modal.on{display:flex}
+.detail-box{width:min(720px,100%);max-height:88vh;overflow:auto;padding:18px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail-image{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05);aspect-ratio:1/1;display:grid;place-items:center;color:var(--muted)}
+.detail-image img{width:100%;height:100%;object-fit:cover}
+.detail-close{float:right}
+.detail-content h2{font-size:22px;margin:12px 0 8px}
+.detail-content p{font-size:13px;color:var(--muted);line-height:1.65}
+.detail-content .price{font-size:19px;display:block;margin:14px 0}
+.detail-features{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.detail-features span{font-size:11px;border:1px solid var(--stroke);border-radius:7px;padding:5px 8px;color:var(--muted)}
+.notice-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.notice-item{padding:12px;border:1px solid var(--stroke);border-radius:11px;background:rgba(255,255,255,.035)}
+.notice-item b{font-size:13px}
+.notice-item p{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.notice-item time{font:10px "JetBrains Mono",monospace;color:var(--muted)}
+.social-row{display:flex;gap:8px;flex-wrap:wrap}
+.social-link{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--stroke);border-radius:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.04)}
+.social-link:hover{background:rgba(255,255,255,.1)}
+.preview-box{border:1px solid var(--stroke);border-radius:12px;padding:12px;margin:12px 0;background:rgba(255,255,255,.025)}
+.preview-box .thumb{border-radius:9px;margin-bottom:10px}
+.preview-box b{display:block;margin:7px 0}
+.dev-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.analytics-note{color:var(--muted);font-size:10.5px;line-height:1.5;margin-top:8px}
+@media(max-width:620px){
+ .home-intro{grid-template-columns:1fr}
+ .home-side{min-height:130px}
+ .mini-grid{grid-template-columns:repeat(2,1fr)}
+ .search-tools{grid-template-columns:1fr 1fr}
+ .search-tools input{grid-column:1/-1}
+ .detail-layout{grid-template-columns:1fr}
+ .detail-image{aspect-ratio:16/10}
+}
+
+
+/* LUXURY GLASS HOME REDESIGN */
+:root{--stroke:rgba(226,216,196,.16);--ink:#f4f0e8;--muted:#aaa69d;--bg0:#08090b;--bg1:#111216}
+body{background:radial-gradient(900px 500px at 8% -12%,rgba(197,166,112,.10),transparent 58%),radial-gradient(800px 460px at 100% 0%,rgba(255,255,255,.055),transparent 56%),linear-gradient(180deg,#08090b,#111216)}
+.pn,.tl{border-color:rgba(226,216,196,.15);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));box-shadow:0 18px 50px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)}
+.welcome-banner{position:relative;isolation:isolate;min-height:340px;overflow:hidden;padding:0;margin-bottom:18px;border-radius:19px;background:#171719}
+.welcome-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-3;opacity:.82;filter:saturate(.78) contrast(1.06)}
+.welcome-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,8,10,.96) 0%,rgba(7,8,10,.82) 34%,rgba(7,8,10,.28) 72%,rgba(7,8,10,.22) 100%),linear-gradient(0deg,rgba(5,6,8,.72),transparent 58%)}
+.welcome-glint{position:absolute;z-index:-1;top:-65%;left:-45%;width:34%;height:230%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.035),rgba(255,255,255,.22),rgba(255,255,255,.045),transparent);filter:blur(3px);animation:welcomeShine 7.5s ease-in-out infinite;pointer-events:none}
+@keyframes welcomeShine{0%,12%{left:-48%;opacity:0}25%{opacity:.8}58%{left:125%;opacity:.55}70%,100%{left:125%;opacity:0}}
+.welcome-content{position:relative;z-index:1;max-width:590px;padding:42px 34px 48px}
+.welcome-content .eyebrow{color:#d6c5a5;font-size:9px;letter-spacing:.2em}
+.welcome-content h1{font:600 clamp(31px,6vw,53px)/1.04 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:#f6f1e8;margin:14px 0}
+.welcome-content h1 span{color:#d8c39c;text-shadow:0 0 28px rgba(216,195,156,.22)}
+.welcome-content p{max-width:390px;color:rgba(245,240,231,.75);font-size:13px;line-height:1.8;margin-bottom:22px}
+.welcome-content .b.k{background:linear-gradient(135deg,#e5d4b2,#bda47b);color:#171512;border:1px solid rgba(255,255,255,.45);box-shadow:0 8px 28px rgba(196,166,116,.2)}
+.welcome-secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#f4f0e8}
+.welcome-signature{position:absolute;right:24px;bottom:20px;display:flex;align-items:center;gap:9px;color:rgba(245,240,231,.7)}
+.welcome-signature span{font:600 24px "Playfair Display",serif;color:#dfcba7}
+.welcome-signature i{font:9px "JetBrains Mono",monospace;font-style:normal;letter-spacing:.14em}
+.home-section-head h2{font:600 19px "Playfair Display",Georgia,serif;letter-spacing:.01em}
+.home-section-head p{font-size:11px;letter-spacing:.015em}
+.activity-heading{align-items:center}
+.live-label{display:flex;align-items:center;gap:7px;color:#b8b09e;font:9px "JetBrains Mono",monospace;letter-spacing:.12em}
+.live-label i{width:6px;height:6px;border-radius:50%;background:#b8c69a;box-shadow:0 0 10px #b8c69a}
+.activity-panel{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.activity-rings{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap}
+.activity-ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#d5c19b var(--progress,35%),rgba(255,255,255,.08) 0);box-shadow:0 0 28px rgba(197,166,112,.08)}
+.activity-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#17181b;border:1px solid rgba(255,255,255,.08)}
+.ring-views{--progress:68%;background:conic-gradient(#d5c19b var(--progress),rgba(255,255,255,.08) 0)}
+.ring-copies{--progress:42%;background:conic-gradient(#a9b7a0 var(--progress),rgba(255,255,255,.08) 0)}
+.ring-catalog{--progress:82%;background:conic-gradient(#b8b4cb var(--progress),rgba(255,255,255,.08) 0)}
+.ring-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ring-center b{font-size:22px;font-weight:600;letter-spacing:-.04em}
+.ring-center span{font:8px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.08em}
+.activity-breakdown{display:flex;flex-direction:column;gap:8px}
+.activity-row{display:flex;justify-content:space-between;align-items:center;color:#d7d2c8;font-size:11px}
+.activity-row span{display:flex;align-items:center;gap:8px}
+.activity-row b{font:11px "JetBrains Mono",monospace;color:#f0e6d4}
+.activity-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot-views{background:#d5c19b}.dot-copies{background:#a9b7a0}.dot-free{background:#b8b4cb}.dot-paid{background:#c9a77c}
+.activity-track{height:4px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:4px}
+.activity-track i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#8d806a,#e2d1ad);transition:width .6s ease}
+.activity-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.09);padding-top:13px}
+.activity-foot span{font:9px "JetBrains Mono",monospace;letter-spacing:.15em;color:var(--muted)}
+.activity-foot b{font:500 12px "Playfair Display",serif;color:#dfcba7}
+.analytics-note{font-size:10px;color:#8f8b82;margin-top:9px}
+.copy-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;border-radius:9px;border:1px solid rgba(220,205,177,.26);background:rgba(220,205,177,.09);color:#e9ddc8;font:700 10px "DM Sans",sans-serif;letter-spacing:.045em;cursor:pointer;white-space:nowrap}
+.copy-action:hover{background:rgba(220,205,177,.17);border-color:rgba(220,205,177,.48)}
+/* Showcase product cards + notification center */
+.product-card{cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative}
+.product-card:hover{transform:translateY(-4px);border-color:rgba(225,207,174,.42);box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16)}
+.product-card .thumb{position:relative;aspect-ratio:16/11;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.015))}
+.product-card .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,rgba(255,255,255,.08),transparent 65%);pointer-events:none}
+.product-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;color:var(--muted);font-size:10px;margin-top:4px}
+.product-meta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.product-meta strong{color:#e8dcc7;font:600 10px "JetBrains Mono",monospace}
+.product-card .foot{align-items:center;flex-wrap:wrap}
+.product-card .actions{width:100%}.product-card .copy-action{flex:1}
+.product-card .use-action{border-color:rgba(178,198,160,.28);background:rgba(178,198,160,.09);color:#c9d7bb}
+.notice-modal .detail-box{background:linear-gradient(145deg,rgba(30,31,34,.97),rgba(12,14,19,.97));border-color:rgba(225,207,174,.25)}
+.notice-item{position:relative;padding-left:40px}.notice-item:before{content:"✦";position:absolute;left:14px;top:14px;color:#ddc79f;font-size:14px}
+.notice-empty{text-align:center;padding:26px 12px;color:var(--muted);font-size:12px}
+.notice-count{font:10px "JetBrains Mono",monospace;color:#d8c39c;margin-top:10px}
+.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.detail-stat{padding:11px;border:1px solid var(--stroke);border-radius:10px;background:rgba(255,255,255,.035)}
+.detail-stat b{display:block;font-size:17px}.detail-stat span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:650px){.product-meta{font-size:9px}.product-card .tbody{padding:11px}.product-card .actions{flex-wrap:wrap}.detail-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ .welcome-banner{min-height:350px}
+ .welcome-art{object-position:58% center}
+ .welcome-shade{background:linear-gradient(90deg,rgba(7,8,10,.91),rgba(7,8,10,.54)),linear-gradient(0deg,rgba(5,6,8,.7),transparent)}
+ .welcome-content{padding:34px 22px 58px}
+ .welcome-content h1{font-size:36px}
+ .welcome-signature{right:16px;bottom:14px}
+ .activity-panel{grid-template-columns:1fr;padding:17px}
+ .activity-rings{gap:9px}
+ .activity-ring{width:96px;height:96px}
+ .activity-foot{grid-column:auto}
+}
+
+
+/* COPY + PAYMENT FLOW */
+.pay-modal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.76);backdrop-filter:blur(12px)}
+.pay-modal.on{display:flex}.pay-box{width:min(480px,100%);max-height:92vh;overflow:auto;padding:20px;background:linear-gradient(145deg,rgba(35,34,31,.98),rgba(13,15,19,.99));border:1px solid rgba(225,207,174,.28);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.pay-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.pay-head h2{font:600 21px 'Playfair Display',serif}.pay-timer{font:700 13px 'JetBrains Mono',monospace;color:#e4c995;padding:8px 11px;border:1px solid rgba(225,207,174,.25);border-radius:9px;background:rgba(225,207,174,.08)}
+.pay-qr{display:block;width:100%;max-width:100%;height:auto;max-height:62vh;object-fit:contain;margin:12px auto;border-radius:12px;background:#fff;padding:0}.pay-product{padding:12px;border:1px solid var(--stroke);border-radius:11px;background:rgba(255,255,255,.04);margin:12px 0}.pay-product b{display:block}.pay-product span{color:#dfcba7;font-weight:800}.pay-note{font-size:11px;line-height:1.55;color:var(--muted);margin:9px 0 14px}.pay-check{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.5;color:#e8dfd0;margin:12px 0}.pay-check input{width:17px;height:17px;flex:none;margin-top:1px;accent-color:#d8c39c}.pay-actions{display:flex;gap:8px}.pay-actions>*{flex:1}.pay-expired{text-align:center;padding:24px 8px;color:#e5c6a3}.pay-status{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.proof-preview{display:none;max-width:100%;max-height:160px;object-fit:contain;margin-top:8px;border:1px solid var(--stroke);border-radius:10px}.dev-login{max-width:430px;margin:50px auto;text-align:center}.dev-login h2{font:600 24px "Playfair Display",serif;margin-bottom:8px}.dev-login p{color:var(--muted);font-size:12px;margin-bottom:20px}.faq-item{padding:15px 0;border-bottom:1px solid var(--stroke)}.faq-item:last-child{border:0}.faq-item summary{cursor:pointer;font-weight:700;font-size:14px}.faq-item p{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:10px}.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.social-grid .social-link{padding:16px}
+
+
+
+/* EXPANDED NAV + MEMBER PAGES */
+.nav-group-label{font:700 9px "JetBrains Mono",monospace;letter-spacing:.17em;color:#bca987;padding:15px 12px 4px}
+.drawer{overflow-y:auto}
+.drawer button{font-size:13px;padding:10px 12px}
+.catalog-list,.timeline-list{display:flex;flex-direction:column;gap:9px}
+.catalog-row,.timeline-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.035)}
+.catalog-rank{font:700 19px "Playfair Display",serif;color:#ddc79f;width:27px}
+.catalog-row .thumb{width:62px;height:62px;aspect-ratio:1;border-radius:9px;flex:none}
+.catalog-info{min-width:0;flex:1}
+.catalog-info b{display:block;font-size:13px}
+.catalog-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.catalog-row .b{padding:7px 10px;font-size:11px}
+.timeline-row{align-items:flex-start}
+.timeline-row time{font:10px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
+.timeline-row p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
+.rank-tabs{display:flex;justify-content:space-between;color:var(--muted);font:700 9px "JetBrains Mono",monospace;letter-spacing:.13em;margin-bottom:13px}
+.save-product{border:1px solid var(--stroke);border-radius:8px;background:rgba(255,255,255,.04);color:var(--ink);padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.save-product.saved{color:#e4c995;border-color:rgba(228,201,149,.55);background:rgba(228,201,149,.1)}
+.support-card{text-align:center;padding:32px 20px}
+.support-icon,.profile-avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin:0 auto 14px;background:linear-gradient(135deg,#e5d4b2,#bda47b);color:#171512;font-size:25px}
+.support-card h2{font:600 23px "Playfair Display",serif;margin-bottom:8px}
+.support-card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 auto 18px;max-width:370px}
+.support-links{display:flex;justify-content:center;gap:18px;margin-top:18px;font-size:12px;color:#dfcba7}
+.profile-card{max-width:520px}
+.profile-avatar{font:600 27px "Playfair Display",serif}
+.empty-state{text-align:center;padding:28px 14px;color:var(--muted);font-size:12px}
+.empty-state b{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
+
+
+
+/* PREMIUM NAVIGATION & MEMBER ACCESS */
+.drawer{width:min(318px,88vw);padding:20px 17px 30px;background:linear-gradient(160deg,#111722 0%,#0b0e15 100%);border-right:1px solid rgba(221,199,158,.2);box-shadow:24px 0 70px rgba(0,0,0,.45)}
+.drawer .dh{font:600 20px "Playfair Display",serif;letter-spacing:.01em;padding:9px 10px 20px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:linear-gradient(135deg,#e9d7b6,#b99c70);color:#17130e;font-size:18px}
+.nav-group-label{font-size:10px;letter-spacing:.2em;padding:18px 13px 8px;color:#d3bd94}
+.drawer button{min-height:49px;padding:12px 14px;margin:3px 0;border-radius:13px;font-size:15px;font-weight:650;letter-spacing:.005em;gap:14px;color:#e9eaf0;border:1px solid transparent}
+.drawer button svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.9;flex:none}
+.drawer button:hover,.drawer button.on{background:linear-gradient(100deg,rgba(220,197,157,.15),rgba(255,255,255,.045));border-color:rgba(220,197,157,.2);color:#f2dfbd}
+.drawer button.on svg{color:#e3c99d}
+.ph h1{font-size:25px}
+.ph p{font-size:14px}
+.social-grid{grid-template-columns:1fr;gap:13px}
+.social-grid .social-link{display:flex;min-height:82px;padding:15px 17px;border-radius:16px;gap:14px;font-size:15px;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border-color:rgba(255,255,255,.13)}
+.social-link .social-logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);flex:none}
+.social-logo svg{width:27px;height:27px;fill:currentColor}
+.social-logo .logo-cut{fill:#101116}
+.social-link b{display:block;font-size:15px}
+.social-link small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.social-link i{margin-left:auto;font-style:normal;font-size:19px;color:var(--muted)}
+.social-youtube .social-logo{background:#e62117;color:white}
+.social-discord .social-logo{background:#5865f2;color:white}
+.social-whatsapp .social-logo{background:#1fae62;color:white}
+.login-emblem{width:58px;height:58px;margin:0 auto 17px;border-radius:18px;background:linear-gradient(135deg,#e9d7b6,#b99c70);display:grid;place-items:center}
+.login-emblem svg{width:30px;height:30px;stroke:#17130e;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.login-switch{background:none;border:0;color:var(--muted);font-size:13px;margin-top:17px;cursor:pointer}
+.login-switch b{color:#e4c99e}
+.profile-user-title{text-align:center;font:600 23px "Playfair Display",serif}
+.dev-verification{margin:14px 0 18px}
+.dev-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+.dev-section-head h2{font-size:17px}
+.dev-section-head p{font-size:11px;color:var(--muted);margin-top:4px}
+.dev-lock{font:700 9px "JetBrains Mono",monospace;letter-spacing:.14em;color:#e2c99e;border:1px solid rgba(226,201,158,.3);padding:6px 8px;border-radius:7px}
+
+
+/* ===== ULTRA UI UPGRADE ===== */
+:root{--gold:#e3cc9f;--gold2:#b99c70;--ease:cubic-bezier(.2,.7,.2,1)}
+::selection{background:rgba(227,204,159,.3)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(227,204,159,.25);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 18% 18%,rgba(214,185,130,.17),transparent 70%),radial-gradient(35% 30% at 88% 12%,rgba(120,140,210,.13),transparent 70%),radial-gradient(40% 35% at 70% 92%,rgba(176,120,164,.11),transparent 70%);animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(-4%,3%,0) scale(1.1)}}
+.top{background:linear-gradient(180deg,rgba(10,12,18,.82),rgba(10,12,18,.5));border-bottom:1px solid rgba(227,204,159,.18);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.brand{background:linear-gradient(90deg,#f6ecd6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.menu-btn,.icbtn{transition:.25s var(--ease)}
+.menu-btn:hover{border-color:rgba(227,204,159,.5);background:rgba(227,204,159,.1);transform:translateY(-1px)}
+.menu-btn:active,.b:active,.chip:active,.copy-action:active{transform:scale(.96)}
+.pn,.tl{border-radius:18px;position:relative}
+.pn{border-color:rgba(227,204,159,.2)}
+.welcome-banner{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.welcome-content h1 span{background:linear-gradient(90deg,#d8c39c,#fff4d9,#d8c39c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.b{transition:transform .2s var(--ease),box-shadow .25s,border-color .25s,background .25s;position:relative;overflow:hidden}
+.b:hover{transform:translateY(-2px)}
+.b.k:after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.b.k:hover:after{left:130%}
+.b.k{box-shadow:0 8px 26px rgba(214,185,130,.22)}
+input:focus,textarea:focus,select:focus{border-color:rgba(227,204,159,.65);box-shadow:0 0 0 4px rgba(227,204,159,.12);background:rgba(8,12,20,.75)}
+input,textarea,select{transition:border-color .25s,box-shadow .25s,background .25s}
+.chip{transition:.25s var(--ease)}
+.chip:hover{color:var(--ink);border-color:rgba(227,204,159,.45);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,#ecdcb9,#bda47b);box-shadow:0 6px 20px rgba(214,185,130,.25)}
+/* cards */
+.grid{gap:14px}
+.product-card{border-radius:18px;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.product-card:hover{transform:translateY(-6px);border-color:rgba(227,204,159,.5);box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 1px rgba(227,204,159,.12),0 0 40px rgba(214,185,130,.10)}
+.product-card:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(236,214,170,.17),transparent 62%)}
+.product-card:hover:after{opacity:1}
+.product-card .thumb{border-radius:0}
+.product-card .thumb img{transition:transform .7s var(--ease),filter .4s}
+.product-card:hover .thumb img{transform:scale(1.08);filter:saturate(1.1)}
+.product-card .thumb:after{background:linear-gradient(0deg,rgba(10,11,14,.75),transparent 55%)}
+.product-card .tbody{position:relative}
+.cat-tag{backdrop-filter:blur(8px);background:rgba(10,11,14,.55);border:1px solid rgba(255,255,255,.14)}
+.lic-tag{box-shadow:0 0 14px rgba(255,255,255,.12)}
+.lic-tag.free{background:linear-gradient(135deg,#86efac,#4ade80)}
+.lic-tag.paid{background:linear-gradient(135deg,#fde68a,#f59e0b)}
+.tl b{letter-spacing:-.01em}
+.price{background:linear-gradient(90deg,#f6ecd6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat span{background:rgba(255,255,255,.03);transition:.25s}
+.product-card:hover .feat span{border-color:rgba(227,204,159,.3);color:#d9cdb4}
+.copy-action{transition:.25s var(--ease)}
+.copy-action:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(214,185,130,.15)}
+.mini-product{border-radius:16px}
+.mini-product:hover{border-color:rgba(227,204,159,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.metric,.stat,.detail-stat{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border-radius:14px}
+.metric b,.stat b,.detail-stat b{background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.activity-ring{box-shadow:0 0 34px rgba(197,166,112,.14);transition:transform .4s var(--ease)}
+.activity-ring:hover{transform:scale(1.06) rotate(-3deg)}
+.catalog-row,.timeline-row,.notice-item{transition:.3s var(--ease)}
+.catalog-row:hover,.timeline-row:hover,.notice-item:hover{transform:translateX(4px);border-color:rgba(227,204,159,.35);background:rgba(227,204,159,.05)}
+.ph h1{background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-section-head h2:before{content:"";display:inline-block;width:4px;height:16px;border-radius:4px;margin-right:9px;vertical-align:-2px;background:linear-gradient(var(--gold),var(--gold2))}
+.drawer{backdrop-filter:blur(24px)}
+.drawer button{transition:.25s var(--ease)}
+.drawer button:hover{transform:translateX(4px)}
+.detail-box,.pay-box{border-radius:22px;animation:pop .35s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.detail-image{border:1px solid rgba(227,204,159,.2);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#toast{background:linear-gradient(135deg,#ecdcb9,#bda47b);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 30px rgba(214,185,130,.25);border-radius:999px;padding:10px 20px}
+.empty,.empty-state{border:1px dashed rgba(227,204,159,.25);border-radius:16px;background:rgba(255,255,255,.02)}
+/* scroll reveal */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rvIn .7s var(--ease) backwards;animation-delay:var(--d,0s)}
+@keyframes rvIn{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@media(max-width:650px){.product-card:hover{transform:none}.product-card:after{display:none}}
+
+/* ===== TIDY LAYOUT ===== */
+.tl .tbody{padding:14px;gap:9px}
+.tagrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tl b{display:block;line-height:1.35;overflow-wrap:anywhere}
+.product-card .tbody p{line-height:1.55;min-height:0}
+.product-meta{margin-top:0;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+.product-meta+.product-meta{margin-top:-4px}
+.product-card .foot{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.product-card .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;width:100%;margin-top:2px}
+.product-card .actions .copy-action{width:100%;min-height:38px}
+.mini-product .tbody{padding:11px;gap:7px}
+.mini-product b{font-size:12.5px}
+.save-product{white-space:nowrap}
+.ph{margin:18px 2px 18px}
+.pn{padding:20px}
+.home-section-head{margin:28px 2px 14px}
+.catalog-row,.timeline-row{padding:13px;gap:13px}
+.catalog-info b{line-height:1.35;overflow-wrap:anywhere}
+.set-row{padding:16px 4px}
+.set-row>div{min-width:0;flex:1}
+.set-row b,.set-row span{line-height:1.45}
+.detail-content h2{line-height:1.25;overflow-wrap:anywhere}
+.detail-content .b{width:100%}
+.social-link{min-height:48px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.grid .product-card .thumb{aspect-ratio:16/9}.pn{padding:18px}main{padding:0 14px 40px}}
+
+/* ===== VIDEO + INTRO ANIMATIONS ===== */
+.hero-video{position:relative;margin-top:22px;max-width:520px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid rgba(227,204,159,.3);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),#0b0c10;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.hero-video iframe,.hero-video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.hv-play{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;gap:14px;background:radial-gradient(60% 80% at 50% 50%,rgba(227,204,159,.14),transparent 70%);color:var(--ink,#f5f0e7);cursor:pointer;border:0;font:inherit}
+.hv-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ecdcb9,#bda47b);box-shadow:0 0 0 0 rgba(227,204,159,.5);animation:hvPulse 2.2s infinite}
+.hv-ring svg{width:24px;height:24px;fill:#171512;margin-left:3px}
+.hv-text{text-align:left;line-height:1.3}.hv-text b{display:block;font-size:14px}.hv-text i{font-style:normal;font-size:11.5px;color:rgba(245,240,231,.65)}
+@keyframes hvPulse{70%{box-shadow:0 0 0 18px rgba(227,204,159,0)}100%{box-shadow:0 0 0 0 rgba(227,204,159,0)}}
+.hv-open{display:inline-block;margin-top:10px;font-size:12px;color:#d6c5a5;text-decoration:none;opacity:.85}
+.hv-open:hover{opacity:1;text-decoration:underline}
+/* login font intro */
+/* every menu / page entrance */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px) scale(.99)}}
+.page.on{animation:pgIn .45s var(--ease) backwards}
+.page.on>*{animation:rise .6s var(--ease) backwards}
+.page.on>*:nth-child(1){animation-delay:.02s}.page.on>*:nth-child(2){animation-delay:.09s}.page.on>*:nth-child(3){animation-delay:.16s}
+.page.on>*:nth-child(4){animation-delay:.23s}.page.on>*:nth-child(5){animation-delay:.3s}.page.on>*:nth-child(n+6){animation-delay:.36s}
+.page.on .ph h1{animation:titleIn .8s var(--ease) .05s backwards}
+@keyframes titleIn{from{opacity:0;letter-spacing:.12em;filter:blur(8px)}}
+.drawer.on button{animation:rise .45s var(--ease) backwards}
+.drawer.on button:nth-of-type(1){animation-delay:.05s}.drawer.on button:nth-of-type(2){animation-delay:.09s}.drawer.on button:nth-of-type(3){animation-delay:.13s}.drawer.on button:nth-of-type(4){animation-delay:.17s}.drawer.on button:nth-of-type(5){animation-delay:.21s}.drawer.on button:nth-of-type(n+6){animation-delay:.25s}
+
+/* ===== 16:9 VIDEO CARD + AVATAR ===== */
+.welcome-banner{min-height:0;display:block;padding:0;background:#0b0c10}
+.welcome-stage{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#17181c,#0b0c10)}
+.welcome-art{opacity:1;filter:none;object-fit:cover;object-position:center;background:#000}
+.welcome-shade{background:linear-gradient(90deg,rgba(7,8,10,.82) 0%,rgba(7,8,10,.35) 55%,rgba(7,8,10,.05) 100%),linear-gradient(0deg,rgba(5,6,8,.55),transparent 55%)}
+.welcome-stage .welcome-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;max-width:none;padding:clamp(12px,4.5vw,40px)}
+.welcome-content h1{font-size:clamp(17px,5.6vw,46px);margin:clamp(5px,1.6vw,14px) 0 clamp(8px,2.4vw,18px)}
+.welcome-content .eyebrow{font-size:clamp(6.5px,1.9vw,9px);letter-spacing:.14em}
+.welcome-content .b.k{padding:clamp(7px,2vw,12px) clamp(12px,3.4vw,20px);font-size:clamp(11px,3vw,14px)}
+.welcome-copy{margin:0;padding:16px 20px 18px;color:rgba(245,240,231,.78);font-size:13px;line-height:1.75;border-top:1px solid rgba(227,204,159,.14)}
+.avatar-wrap{position:relative;width:96px;margin:0 auto 14px}
+.avatar-wrap .profile-avatar{width:96px;height:96px;border-radius:50%;margin:0;font-size:38px;background-size:cover;background-position:center;border:2px solid rgba(227,204,159,.55);box-shadow:0 0 30px rgba(214,185,130,.2)}
+.avatar-edit{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;border:2px solid #121317;background:linear-gradient(135deg,#ecdcb9,#bda47b);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;padding:0}
+.avatar-remove{display:none;margin:-4px auto 10px;background:none;border:0;color:#d6c5a5;font-size:12px;cursor:pointer;text-decoration:underline}
+
+/* ===== IMAGE MODE ===== */
+.img-mode{display:flex;gap:8px;margin-bottom:10px}
+.img-tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--stroke);background:rgba(255,255,255,.03);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:.25s}
+.img-tab.on{background:linear-gradient(135deg,#ecdcb9,#bda47b);color:#171512;border-color:transparent;font-weight:600}
+.img-url-preview img{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px;border:1px solid var(--stroke)}
+#f-feat{min-height:76px;resize:vertical}
+</style>
+</head>
+<body>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><span class="brand-mark">◈</span><span>Oc1DvHUB</span></div>
+  <div class="nav-group-label">MAIN MENU</div>
+  <button type="button" class="on" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button type="button" data-page="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Dashboard</span></button>
+  <button type="button" data-page="trending"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6"/></svg><span>Trending</span></button>
+  <button type="button" data-page="recent"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Recently Updated</span></button>
+  <button type="button" data-page="collection"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v15l-9-5-9 5V6a2 2 0 0 1 2-2z"/></svg><span>My Collection</span></button>
+  <button type="button" data-page="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg><span>History</span></button>
+  <div class="nav-group-label">INFORMATION</div>
+  <button type="button" data-page="announcements"><svg viewBox="0 0 24 24"><path d="M4 14V9l14-5v15L4 14z"/><path d="m7 15 2 6h4l-2-5M21 9v5"/></svg><span>Announcements</span></button>
+  <button type="button" data-page="support"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/></svg><span>Support Center</span></button>
+  <button type="button" data-page="social"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-5M9 13l6 5"/></svg><span>Social</span></button>
+  <button type="button" data-page="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.2 1.1-2 1.4-2 3M12 17.5v.1"/></svg><span>FAQ</span></button>
+  <div class="nav-group-label">ACCOUNT</div>
+  <button type="button" data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button>
+  <button type="button" data-page="set"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="5"/></svg><span>Settings</span></button>
+  <div class="nav-group-label">DEVELOPER</div>
+  <button type="button" data-page="dev"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><span>Developer Access</span></button>
+</aside>
+
+<header class="top">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Oc1DvHUB</a>
+  <button type="button" class="menu-btn icon-top" id="notice-btn" aria-label="Buka notifikasi" title="Buka notifikasi"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="dot" id="notice-dot"></span></button>
+</header>
+
+<main>
+  <!-- RUMAH -->
+  <section class="page on" id="page-home">
+    <div class="welcome-banner pn">
+      <div class="welcome-stage">
+        <video class="welcome-art" id="welcome-video" src="https://www.image2url.com/r2/default/videos/1797380032091-9b308a8e-b60b-4833-a671-966e59308a5e.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+        <div class="welcome-shade"></div>
+        <div class="welcome-glint"></div>
+        <div class="welcome-content">
+          <div class="eyebrow">SCRIPT ALL GAME &nbsp;•&nbsp; SCRIPT UGC &nbsp;•&nbsp; SOURCE CODE</div>
+          <h1>WELCOME TO<br><span>SHOWCASE Oc1DvHUB</span></h1>
+          <div class="hero-actions" style="justify-content:flex-start">
+            <button type="button" class="b k" data-goto="dash">Explore Dashboard <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="welcome-copy">Premium Quality &amp; Simple, Make Your Gaming Experience Even More Enjoyable. Get UGC Items Easily, Just Use Them!</p>
+    </div>
+
+    <div class="home-search">
+      <input id="home-search" type="search" placeholder="Cari produk, kategori, atau fitur...">
+      <button type="button" class="b k" id="home-search-btn">Cari</button>
+    </div>
+
+    <div class="home-metrics">
+      <div class="pn metric"><span>Total produk</span><b id="st-total">0</b></div>
+      <div class="pn metric"><span>Produk gratis</span><b id="st-free">0</b></div>
+      <div class="pn metric"><span>Produk berbayar</span><b id="st-paid">0</b></div>
+    </div>
+
+    <div class="home-section-head">
+      <div><h2>Featured Products</h2><p>Pilihan dari katalog Oc1DvHUB.</p></div>
+      <button type="button" class="b sm" data-goto="dash">Lihat semua ↗</button>
+    </div>
+    <div class="mini-grid" id="featured-grid"></div>
+
+    <div class="home-section-head activity-heading">
+      <div><h2>Activity Overview</h2><p>Ringkasan performa katalog di perangkat ini.</p></div>
+      <span class="live-label"><i></i> LOCAL ACTIVITY</span>
+    </div>
+    <div class="activity-panel pn">
+      <div class="activity-rings">
+        <div class="activity-ring ring-views" id="ring-views"><div class="ring-center"><b id="analytics-views">0</b><span>VIEWS</span></div></div>
+        <div class="activity-ring ring-copies" id="ring-copies"><div class="ring-center"><b id="analytics-clicks">0</b><span>LINK COPIES</span></div></div>
+        <div class="activity-ring ring-catalog" id="ring-catalog"><div class="ring-center"><b id="home-total">0</b><span>PRODUCTS</span></div></div>
+      </div>
+      <div class="activity-breakdown">
+        <div class="activity-row"><span><i class="activity-dot dot-views"></i>Product views</span><b id="activity-view-label">0</b></div>
+        <div class="activity-track"><i id="activity-view-bar"></i></div>
+        <div class="activity-row"><span><i class="activity-dot dot-copies"></i>Copied RAW links</span><b id="activity-copy-label">0</b></div>
+        <div class="activity-track"><i id="activity-copy-bar"></i></div>
+        <div class="activity-row"><span><i class="activity-dot dot-free"></i>FREE collection</span><b id="activity-free-label">0</b></div>
+        <div class="activity-track"><i id="activity-free-bar"></i></div>
+        <div class="activity-row"><span><i class="activity-dot dot-paid"></i>PAID collection</span><b id="activity-paid-label">0</b></div>
+        <div class="activity-track"><i id="activity-paid-bar"></i></div>
+      </div>
+      <div class="activity-foot"><span>CATALOG PULSE</span><b id="activity-rank">Getting started</b></div>
+    </div>
+    <p class="analytics-note">Data aktivitas disimpan lokal di browser ini. Bukan statistik gabungan semua pengunjung.</p>
+
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="page" id="page-dash">
+    <div class="ph dash-top">
+      <div>
+        <h1>Dashboard produk</h1>
+        <p>Semua produk yang sudah dipublikasikan.</p>
+      </div>
+    </div>
+    <div class="search-tools">
+      <input id="product-search" type="search" placeholder="Cari nama, deskripsi, kategori, fitur...">
+      <select id="license-filter" aria-label="Filter lisensi"><option value="ALL">Semua lisensi</option><option value="FREE">FREE</option><option value="PAID">PAID</option></select>
+      <select id="sort-products" aria-label="Urutkan produk"><option value="new">Terbaru</option><option value="az">Nama A-Z</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select>
+    </div>
+    <div class="chips" id="cat-chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="page" id="page-trending"><div class="ph"><h1>Trending</h1><p>Produk yang paling banyak dilihat dan digunakan.</p></div><div class="pn"><div class="rank-tabs"><span>TOP PRODUCTS</span><span>Views & Usage</span></div><div id="trending-list" class="catalog-list"></div></div></section>
+  <!-- RECENTLY UPDATED -->
+  <section class="page" id="page-recent"><div class="ph"><h1>Recently Updated</h1><p>Produk terbaru dan yang baru diperbarui.</p></div><div id="recent-list" class="grid"></div></section>
+  <!-- MY COLLECTION -->
+  <section class="page" id="page-collection"><div class="ph"><h1>My Collection</h1><p>Simpan produk favorit agar mudah ditemukan kembali.</p></div><div id="collection-list" class="grid"></div></section>
+  <!-- HISTORY -->
+  <section class="page" id="page-history"><div class="ph"><h1>History</h1><p>Aktivitas produk yang dilakukan di perangkat ini.</p></div><div class="pn"><div id="history-list" class="timeline-list"></div><button type="button" class="b sm" id="clear-history">Clear History</button></div></section>
+  <!-- ANNOUNCEMENTS -->
+  <section class="page" id="page-announcements"><div class="ph"><h1>Announcements</h1><p>Informasi dan kabar terbaru dari Oc1DvHUB.</p></div><div id="announcement-list" class="notice-list pn"></div></section>
+  <!-- SUPPORT CENTER -->
+  <section class="page" id="page-support"><div class="ph"><h1>Support Center</h1><p>Butuh bantuan? Hubungi tim Oc1DvHUB.</p></div><div class="pn support-card"><div class="support-icon">✦</div><h2>How can we help?</h2><p>Pilih bantuan yang sesuai dengan kendala produk atau pembayaran.</p><a class="b k" href="https://wa.me/6282112010221?text=Halo%20Admin%20Oc1DvHUB%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener">Chat Support via WhatsApp ↗</a><div class="support-links"><a href="#" data-goto="faq">Baca FAQ</a></div></div></section>
+  <!-- PROFILE -->
+  <section class="page" id="page-profile"><div class="ph"><h1>Profile</h1><p>Profil kamu di Oc1DvHUB.</p></div><div class="pn profile-card"><div class="avatar-wrap"><div class="profile-avatar" id="profile-avatar">O</div><button type="button" class="avatar-edit" id="avatar-edit" aria-label="Ganti foto profil">📷</button></div><input type="file" id="avatar-file" accept="image/*" hidden><button type="button" class="avatar-remove" id="avatar-remove">Hapus foto</button><h2 id="profile-username-display" class="profile-user-title">Member</h2><p class="hint">Foto profil tersimpan di browser ini.</p></div></section>
+  <!-- SOCIAL -->
+  <section class="page" id="page-social">
+    <div class="ph"><h1>Social</h1><p>Temukan kanal resmi dan komunitas Oc1DvHUB.</p></div>
+    <div class="pn social-grid">
+      <a class="social-link social-youtube" href="https://www.youtube.com/@oc1dvhub" target="_blank" rel="noopener"><span class="social-logo"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path class="logo-cut" d="m9.7 15.5 6.2-3.5-6.2-3.5z"/></svg></span><span><b>YouTube</b><small>@oc1dvhub</small></span><i>↗</i></a>
+      <a class="social-link social-discord" href="https://discord.com/" target="_blank" rel="noopener"><span class="social-logo"><svg viewBox="0 0 24 24"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.7 13.3 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12zM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></span><span><b>Discord</b><small>Join community</small></span><i>↗</i></a>
+      <a class="social-link social-whatsapp" href="https://whatsapp.com/channel/0029VbBXI1lJZg45TdQXq129" target="_blank" rel="noopener"><span class="social-logo"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.5A11.8 11.8 0 0 0 20.5 3.5z"/><path class="logo-cut" d="M8.2 7.3c-.3-.7-.7-.7-1-.7h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8 2.6 4.1 6.4 5.5c3.2 1.2 3.8 1 4.5.9s2.3-.9 2.6-1.8.3-1.7.2-1.8-.3-.3-.7-.5l-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.3c-.2.2-.4.3-.8.1a9.7 9.7 0 0 1-2.8-1.7 10.5 10.5 0 0 1-1.9-2.4c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2 0-.5 0-.7z"/></svg></span><span><b>Saluran WhatsApp</b><small>Official channel</small></span><i>↗</i></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="page" id="page-faq">
+    <div class="ph"><h1>Frequently Asked Questions</h1><p>Informasi singkat tentang penggunaan katalog.</p></div>
+    <div class="pn">
+      <details class="faq-item"><summary>Bagaimana cara mendapatkan produk FREE?</summary><p>Buka Dashboard, pilih produk FREE, lalu tekan tombol COPY untuk menyalin link yang tersedia.</p></details>
+      <details class="faq-item"><summary>Bagaimana cara membeli produk PAID?</summary><p>Pilih produk PAID, tekan PAYMENT, scan QRIS, lalu isi nama dan lampirkan foto bukti pembayaran. Konfirmasi akan diarahkan ke WhatsApp.</p></details>
+      <details class="faq-item"><summary>Berapa lama sesi pembayaran?</summary><p>Sesi pembayaran berlaku selama 5 menit. Jika waktunya habis, tutup modal dan buka PAYMENT kembali untuk memulai sesi baru.</p></details>
+      <details class="faq-item"><summary>Apakah konfirmasi berarti pembayaran otomatis berhasil?</summary><p>Belum. Admin perlu memeriksa bukti dan transaksi terlebih dahulu sebelum pembayaran dinyatakan valid.</p></details>
+      <details class="faq-item"><summary>Kenapa link COPY tidak tersedia?</summary><p>Hubungi admin jika produk belum memiliki link atau tombol COPY memberi tahu bahwa link belum tersedia.</p></details>
+    </div>
+  </section>
+
+  <!-- MEMBER LOGIN -->
+  <!-- DEVELOPER LOGIN -->
+  <section class="page" id="page-dev-login">
+    <div class="pn dev-login">
+      <h2>Developer Access</h2><p>Masukkan password untuk membuka panel pengelolaan produk.</p>
+      <form id="dev-login-form"><div class="fl"><label for="dev-password">PASSWORD</label><input id="dev-password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div><button class="b k" type="submit" style="width:100%">Login</button><p id="dev-login-error" style="color:var(--danger);margin:12px 0 0;display:none">Password salah. Coba lagi.</p></form>
+    </div>
+  </section>
+
+  <!-- DEVELOPER AKSES -->
+  <section class="page" id="page-dev">
+    <div class="ph">
+      <h1>Developer Akses</h1>
+      <p>Upload dan kelola produk yang tampil di Dashboard.</p><button type="button" class="b sm" id="dev-logout" style="margin-top:10px">Logout Developer</button>
+    </div>
+    <div class="pn dev-verification">
+      <div class="dev-section-head"><div><h2>Payment Verification</h2><p>Daftar konfirmasi pembayaran yang hanya bisa dilihat developer.</p></div><span class="dev-lock">PRIVATE</span></div>
+      <div id="verification-list"></div>
+    </div>
+    <div class="dev-grid">
+      <div class="pn">
+        <form id="product-form">
+          <div class="fl">
+            <label>Gambar produk</label>
+            <div class="img-mode"><button type="button" class="img-tab on" data-m="up">Upload foto</button><button type="button" class="img-tab" data-m="url">Tempel link</button></div>
+            <label class="upl" id="upl-label">
+              <div id="upl-preview">Klik untuk unggah gambar (maks 100 MB)</div>
+              <input type="file" id="f-image" accept="image/*" style="display:none">
+            </label>
+            <div id="img-url-box" hidden>
+              <input id="f-image-url" type="url" inputmode="url" placeholder="https://contoh.com/gambar.jpg">
+              <div id="img-url-preview" class="img-url-preview"></div>
+            </div>
+            <div class="hint" id="img-status" style="margin-top:8px;font-size:12px"></div>
+          </div>
+          <div class="fl"><label>Nama produk</label>
+            <input id="f-name" placeholder="cth. Template Landing Page" required></div>
+          <div class="fl"><label>Kategori <span class="opt">(bisa isi sendiri)</span></label>
+            <input id="f-cat" list="cat-list" placeholder="cth. Template, Aset, Jasa..." required>
+            <datalist id="cat-list"></datalist>
+          </div>
+          <div class="fl">
+            <label>Lisensi</label>
+            <div class="lic-toggle">
+              <button type="button" class="lic-btn free on" id="lic-free" data-lic="FREE">FREE</button>
+              <button type="button" class="lic-btn paid" id="lic-paid" data-lic="PAID">PAID</button>
+            </div>
+          </div>
+          <div class="fl" id="price-field" hidden>
+            <label>Harga (Rp)</label>
+            <input id="f-price" type="number" min="0" placeholder="50000">
+          </div>
+          <div class="fl"><label>Fitur <span class="opt">(tanpa batas, pisah koma atau baris baru)</span></label>
+            <textarea id="f-feat" rows="3" placeholder="cth. Responsif, Source lengkap, Update gratis (boleh sebanyak apa pun, pisah pakai koma atau baris baru)"></textarea></div>
+          <div class="fl"><label>Deskripsi produk</label>
+            <textarea id="f-desc" placeholder="Jelaskan produk secara singkat..." required></textarea></div>
+          <div class="fl"><label>Link raw</label>
+            <input id="f-raw" placeholder="https://raw.githubusercontent.com/.../file"></div>
+          <div class="dev-tools">
+            <button type="button" class="b sm" id="preview-product">Preview produk</button>
+            <button type="button" class="b sm" id="cancel-edit" hidden>Batalkan edit</button>
+          </div>
+          <div id="product-preview" class="preview-box" hidden></div>
+          <button type="submit" class="b k" style="width:100%" id="submit-btn">Tambah produk</button>
+          <div class="hint">Field lisensi PAID akan menampilkan kolom harga tambahan. Link raw bisa disalin dari daftar produk di sebelah, atau dari kartu produk di Dashboard.</div>
+        </form>
+      </div>
+
+      <div>
+        <div class="pn" style="padding:14px 16px 4px">
+          <b style="font-size:13px">Daftar produk</b>
+        </div>
+        <div class="dev-list" id="dev-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGATURAN -->
+  <section class="page" id="page-set">
+    <div class="ph"><h1>Pengaturan</h1><p>Informasi dan pengelolaan data katalog.</p></div>
+    <div class="pn">
+      <div class="set-row"><div><b>Nama situs</b><span>Oc1DvHUB</span></div></div>
+      <div class="set-row"><div><b>Total produk</b><span id="set-total">0</span></div></div>
+      <div class="set-row"><div><b>Penyimpanan data</b><span>Tersimpan lokal di browser ini (localStorage)</span></div>
+        <button type="button" class="b sm" id="btn-reset">Reset data</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<div class="detail-modal" id="detail-modal" role="dialog" aria-modal="true" aria-label="Detail produk">
+  <div class="pn detail-box">
+    <button type="button" class="b sm detail-close" id="detail-close">Tutup ✕</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+<div class="notice-modal" id="notice-modal" role="dialog" aria-modal="true" aria-label="Notifikasi">
+  <div class="pn detail-box">
+    <button type="button" class="b sm detail-close" id="notice-close">Tutup ✕</button>
+    <h2 style="font-size:20px;margin:5px 0">Notification Center</h2>
+    <p style="font-size:12px;color:var(--muted)">Info dan aktivitas terbaru dari katalog ini.</p>
+    <div class="notice-list" id="notice-list"></div>
+  </div>
+</div>
+
+
+<div class="pay-modal" id="pay-modal" role="dialog" aria-modal="true" aria-label="Pembayaran QRIS">
+  <div class="pay-box">
+    <div class="pay-head"><h2>Payment • QRIS</h2><span class="pay-timer" id="pay-timer">05:00</span></div>
+    <div id="pay-live">
+      <div class="pay-product"><b id="pay-product-name">Nama produk</b><span id="pay-product-price">Rp 0</span></div>
+      <img class="pay-qr" src="https://cdn.imagetourls.com/uploads/tyImg/1fTWwEqC.jpg" alt="QRIS pembayaran" onerror="this.alt='QRIS tidak dapat dimuat';this.style.display='none'">
+      <p class="pay-note">Scan QRIS di atas untuk melakukan pembayaran. Selesaikan dalam 5 menit. Setelah waktu habis, halaman pembayaran akan tertutup otomatis.</p>
+      <form id="payment-form">
+        <div class="fl"><label for="pay-name">NAMA</label><input id="pay-name" required maxlength="80" placeholder="Nama pembayar"></div>
+        <div class="fl"><label for="pay-script">SCRIPT / PRODUK</label><input id="pay-script" required maxlength="120" readonly></div>
+        <div class="fl"><label for="pay-proof">FOTO BUKTI PEMBAYARAN</label><input id="pay-proof" type="file" accept="image/*" required><img id="pay-proof-preview" class="proof-preview" alt="Preview bukti pembayaran"></div>
+        <label class="pay-check"><input id="pay-confirm" type="checkbox" required><span>Saya telah melakukan pembayaran dengan produk ini, Terimakasih</span></label>
+        <div class="pay-actions"><button class="b" type="button" id="pay-cancel">Batal</button><button class="b k" type="submit">Kirim konfirmasi</button></div>
+      </form>
+      <p class="pay-status">Setelah konfirmasi, WhatsApp akan terbuka. Lampirkan foto bukti pembayaran di chat sebelum mengirim pesan.</p>
+    </div>
+    <div id="pay-expired-view" class="pay-expired" hidden><h3>Waktu pembayaran habis</h3><p>Silakan buka Payment lagi untuk memulai sesi baru.</p><button type="button" class="b k" id="pay-expired-close">Tutup</button></div>
+  </div>
+</div>
+
+<script>
+/* safe storage: falls back to memory if the viewer blocks localStorage/sessionStorage */
+(function(){['localStorage','sessionStorage'].forEach(function(n){var ok=false;try{var st=window[n];st.setItem('__t','1');st.removeItem('__t');ok=true}catch(e){}
+if(!ok){var m={};var sh={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};
+try{Object.defineProperty(window,n,{value:sh,configurable:true})}catch(e){}}})})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+
+  /* ---- nav ---- */
+  var drawer=$('drawer'), ov=$('ov');
+  function openDrawer(){drawer.classList.add('on');ov.classList.add('on')}
+  function closeDrawer(){drawer.classList.remove('on');ov.classList.remove('on')}
+  $('menu-btn').addEventListener('click',openDrawer);
+  ov.addEventListener('click',closeDrawer);
+
+  var devAuthed=false;
+  var DEVTOKEN='';
+  function api(path,opts){opts=opts||{};opts.headers=Object.assign({'Content-Type':'application/json'},opts.headers||{});
+    return fetch('/api'+path,opts).then(function(r){var ct=r.headers.get('content-type')||'';if(ct.indexOf('json')<0)throw new Error('noapi');return r.json().then(function(d){d.__s=r.status;return d})})}
+  function gotoPage(name){
+    if(name==='dev'&&!devAuthed)name='dev-login';
+    if(name!=='dev'&&name!=='dev-login'&&devAuthed){devAuthed=false;DEVTOKEN='';}
+    drawer.querySelectorAll('button[data-page]').forEach(function(x){x.classList.toggle('on',x.dataset.page===name)});
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+    $('page-'+name).classList.add('on');closeDrawer();window.scrollTo(0,0);
+    if(name==='home')renderHome();if(name==='dash')renderGrid();if(name==='dev')renderDevList();if(name==='set')renderSettings();if(name==='trending')renderTrending();if(name==='recent')renderRecent();if(name==='collection')renderCollection();if(name==='history')renderHistory();if(name==='announcements')renderAnnouncements();if(name==='profile')renderProfile();if(name==='dev')renderVerification();
+  }
+  $('dev-login-form').addEventListener('submit',function(e){
+    e.preventDefault();var pw=$('dev-password').value;
+    function okDev(){devAuthed=true;$('dev-password').value='';$('dev-login-error').style.display='none';gotoPage('dev');toast('Login developer berhasil.');syncProducts();}
+    function bad(){$('dev-login-error').style.display='block';$('dev-password').select();}
+    api('/dev',{method:'POST',body:JSON.stringify({password:pw})}).then(function(d){if(d.ok){DEVTOKEN=d.token;okDev()}else{$('dev-login-error').textContent=d.error||'Password salah. Coba lagi.';bad()}},function(){$('dev-login-error').textContent='Backend belum terhubung. Periksa konfigurasi Vercel.';bad()});
+  });
+  $('dev-logout').addEventListener('click',function(){devAuthed=false;DEVTOKEN='';gotoPage('home');toast('Developer berhasil logout.');});
+  drawer.querySelectorAll('button[data-page]').forEach(function(b){
+    b.addEventListener('click',function(){gotoPage(b.dataset.page)});
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click',function(){gotoPage(b.dataset.goto)});
+  });
+
+  /* ---- toast ---- */
+  var toastTimer;
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove('on')},2200);
+  }
+  function timeAgo(value){
+    if(!value)return 'Waktu tidak tercatat';
+    var diff=Math.max(0,Date.now()-Number(value)), mins=Math.floor(diff/60000);
+    if(mins<1)return 'Baru saja'; if(mins<60)return mins+' menit yang lalu';
+    var hrs=Math.floor(mins/60); if(hrs<24)return hrs+' jam yang lalu';
+    var days=Math.floor(hrs/24); if(days<30)return days+' hari yang lalu';
+    return new Date(Number(value)).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function openNotice(){renderNotices();$('notice-modal').classList.add('on');$('notice-dot').style.display='none';try{localStorage.setItem('oc1dv_notice_seen',String(Date.now()))}catch(e){}}
+  function closeNotice(){$('notice-modal').classList.remove('on')}
+  $('notice-btn').addEventListener('click',openNotice);
+  $('notice-close').addEventListener('click',closeNotice);
+  $('notice-modal').addEventListener('click',function(e){if(e.target===$('notice-modal'))closeNotice()});
+  $('detail-close').addEventListener('click',function(){$('detail-modal').classList.remove('on')});
+  $('detail-modal').addEventListener('click',function(e){if(e.target===$('detail-modal'))$('detail-modal').classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeNotice();$('detail-modal').classList.remove('on');closePayment()}});
+  var ACTIVITY_KEY='oc1dv_activity_v2';
+  var activity={views:0,copies:0};
+  try{activity=Object.assign(activity,JSON.parse(localStorage.getItem(ACTIVITY_KEY)||'{}'))}catch(e){}
+  function saveActivity(){try{localStorage.setItem(ACTIVITY_KEY,JSON.stringify(activity))}catch(e){}}
+  function recordActivity(type){activity[type]=(activity[type]||0)+1;saveActivity();renderHome()}
+  function setActivityBar(id,value,max){
+    var el=$(id);if(el)el.style.width=(max?Math.min(100,Math.round(value/max*100)):0)+'%';
+  }
+
+  function copyFallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';document.body.appendChild(ta);
+    ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
+    document.body.removeChild(ta);return ok;
+  }
+  function copyText(text){
+    if(!text){toast('Link produk belum diisi oleh developer.');return}
+    function success(){recordActivity('copies');toast('COPY berhasil. Link sudah disalin.');}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(success).catch(function(){if(copyFallback(text))success();else toast('Browser menolak copy. Buka website melalui HTTPS atau salin link dari detail produk.');});
+    }else if(copyFallback(text)){success();}
+    else{toast('Copy otomatis tidak didukung browser ini. Buka website melalui HTTPS.');}
+  }
+
+  function copyProduct(id){
+    var p=products.find(function(x){return x.id===id});if(!p)return;
+    if(!p.raw){toast('Link produk belum diisi oleh developer.');return;}
+    p.uses=(p.uses||0)+1;addHistory(p,'Menyalin link produk');save(products);renderGrid();renderHome();renderTrending();copyText(p.raw);
+  }
+
+  /* ---- data ---- */
+  var STORE_KEY='oc1dv_products';
+  var curCat='Semua';
+
+  function seed(){
+    return [
+      {id:'p1',name:'Template Landing Page — Minimal',desc:'Satu halaman landing siap pakai, ringan dan responsif.',cat:'Template',lic:'FREE',price:0,img:'',feat:['Responsif','Ringan'],raw:''},
+      {id:'p2',name:'Paket Ikon Line 200+',desc:'Kumpulan ikon vektor gaya garis untuk UI dan dokumen.',cat:'Aset',lic:'PAID',price:20000,img:'',feat:['SVG','Figma'],raw:''},
+      {id:'p3',name:'Jasa Setup Website',desc:'Bantuan pasang dan konfigurasi website sampai online.',cat:'Jasa',lic:'PAID',price:75000,img:'',feat:['Konsultasi','Support 7 hari'],raw:''}
+    ];
+  }
+  function load(){
+    try{
+      var raw=localStorage.getItem(STORE_KEY);
+      if(!raw){var s=seed();localStorage.setItem(STORE_KEY,JSON.stringify(s));return s}
+      return JSON.parse(raw)||[];
+    }catch(e){return seed()}
+  }
+  function pushProducts(list){if(!DEVTOKEN)return;api('/products',{method:'PUT',headers:{'x-dev-token':DEVTOKEN},body:JSON.stringify({products:list})}).then(function(d){
+    if(!d.ok){toast(d.error||'Gagal sinkron ke server.');return}
+    if(d.dropped)toast(d.dropped+' gambar terlalu besar dan dilewati. Upload ulang fotonya.');
+    if(d.products&&products.some(function(p){return (p.img||'').indexOf('data:image/')===0})){products=d.products;try{localStorage.setItem(STORE_KEY,JSON.stringify(products))}catch(e){}renderDevList();renderHome();renderGrid();}
+  },function(){})}
+  function save(list){
+    try{localStorage.setItem(STORE_KEY,JSON.stringify(list))}
+    catch(e){toast('Gagal menyimpan di browser ini.');pushProducts(list);return false}
+    pushProducts(list);return true;
+  }
+  var products=load();
+  var COLLECTION_KEY='oc1dv_collection_v1', HISTORY_KEY='oc1dv_history_v1', PROFILE_KEY='oc1dv_profile_v1';
+  function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}}
+  function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+  function collection(){return readLocal(COLLECTION_KEY,[])}
+  function isSaved(id){return collection().indexOf(id)>-1}
+  function toggleSaved(id){var a=collection(),i=a.indexOf(id);if(i>-1){a.splice(i,1);toast('Dihapus dari My Collection.')}else{a.unshift(id);toast('Ditambahkan ke My Collection.')}writeLocal(COLLECTION_KEY,a);renderCollection();renderGrid();renderRecent();renderTrending()}
+  function addHistory(p,action){if(!p)return;var h=readLocal(HISTORY_KEY,[]);h.unshift({id:p.id,name:p.name,action:action,at:Date.now()});writeLocal(HISTORY_KEY,h.slice(0,60));}
+  function productCard(p){return '<article class="tl pn product-card" style="padding:0" data-id="'+esc(p.id)+'"><div class="thumb">'+(p.img?'<img src="'+p.img+'" alt="" loading="lazy">':'NO PREVIEW')+'</div><div class="tbody"><div class="tagrow"><span class="cat-tag">'+esc(p.cat)+'</span><span class="lic-tag '+(p.lic==='PAID'?'paid':'free')+'">'+esc(p.lic)+'</span></div><b>'+esc(p.name)+'</b><p>'+esc(p.desc)+'</p><div class="product-meta"><span>◉ '+(p.views||0)+' views</span><span>↗ '+(p.uses||0)+' digunakan</span></div><div class="product-meta"><span>↻ '+timeAgo(p.updatedAt||p.createdAt)+'</span></div><div class="foot"><span class="price">'+(p.lic==='PAID'?rupiah(p.price):'Gratis')+'</span><button type="button" class="save-product '+(isSaved(p.id)?'saved':'')+'" data-save="'+esc(p.id)+'">'+(isSaved(p.id)?'SAVED ✓':'♡ SAVE')+'</button></div><div class="actions">'+(p.lic==='PAID'?'<button class="copy-action use-action" type="button" data-payment="'+esc(p.id)+'">PAYMENT</button>':'<button class="copy-action" type="button" data-copy="'+esc(p.id)+'">COPY</button>')+'</div></div></article>'}
+  function renderTrending(){var list=products.slice().sort(function(a,b){return ((b.views||0)+(b.uses||0)*2)-((a.views||0)+(a.uses||0)*2)}).slice(0,10);$('trending-list').innerHTML=list.length?list.map(function(p,i){return '<div class="catalog-row"><span class="catalog-rank">#'+(i+1)+'</span><div class="thumb">'+(p.img?'<img src="'+p.img+'" alt="">':'')+'</div><div class="catalog-info"><b>'+esc(p.name)+'</b><small>'+(p.views||0)+' views · '+(p.uses||0)+' digunakan · '+esc(p.lic)+'</small></div><button class="b" type="button" data-open-product="'+esc(p.id)+'">Detail</button></div>'}).join(''):'<div class="empty-state">Belum ada produk untuk ranking.</div>'}
+  function renderRecent(){var list=products.slice().sort(function(a,b){return (b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)});$('recent-list').innerHTML=list.length?list.map(productCard).join(''):'<div class="empty-state">Belum ada update produk.</div>'}
+  function renderCollection(){var ids=collection(),list=ids.map(function(id){return products.find(function(p){return p.id===id})}).filter(Boolean);$('collection-list').innerHTML=list.length?list.map(productCard).join(''):'<div class="pn empty-state"><b>Collection masih kosong</b>Tekan ♡ SAVE pada produk untuk menyimpannya di sini.</div>'}
+  function renderHistory(){var h=readLocal(HISTORY_KEY,[]);$('history-list').innerHTML=h.length?h.slice(0,35).map(function(x){return '<div class="timeline-row"><div style="flex:1"><b>'+esc(x.name)+'</b><p>'+esc(x.action)+'</p></div><time>'+timeAgo(x.at)+'</time></div>'}).join(''):'<div class="empty-state">Belum ada aktivitas produk.</div>'}
+  function renderAnnouncements(){var list=products.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)}).slice(0,12);$('announcement-list').innerHTML='<div class="notice-item"><b>Welcome to Oc1DvHUB</b><p>Temukan script, UGC tools, source code, dan update katalog terbaru di Dashboard.</p><time>OFFICIAL ANNOUNCEMENT</time></div>'+list.map(function(p){return '<div class="notice-item"><b>Produk '+(p.updatedAt?'diperbarui':'baru')+': '+esc(p.name)+'</b><p>'+esc(p.cat)+' · '+esc(p.lic)+' · '+timeAgo(p.updatedAt||p.createdAt)+'</p><time>CATALOG UPDATE</time></div>'}).join('')}
+  function renderVerification(){var pays=readLocal('oc1dv_payment_requests',[]);$('verification-list').innerHTML=pays.length?pays.map(function(x){return '<div class="timeline-row"><div style="flex:1"><b>'+esc(x.product)+'</b><p>'+esc(x.name)+' · '+rupiah(x.amount)+' · '+esc(x.status)+'</p></div><time>'+timeAgo(x.createdAt)+'</time></div>'}).join(''):'<div class="empty-state">Belum ada konfirmasi pembayaran.</div>'}
+  function getAvatar(){try{return localStorage.getItem('oc1dv_avatar')||''}catch(e){return ''}}
+  function renderProfile(){var av=$('profile-avatar'),img=getAvatar();
+    if(img){av.style.backgroundImage='url("'+img+'")';av.textContent=''}else{av.style.backgroundImage='';av.textContent='O'}
+    $('avatar-remove').style.display=img?'block':'none';}
+  function setAvatar(d){
+    try{if(d)localStorage.setItem('oc1dv_avatar',d);else localStorage.removeItem('oc1dv_avatar')}catch(e){toast('Gagal menyimpan foto di browser ini.');return}
+    renderProfile();toast(d?'Foto profil diperbarui.':'Foto profil dihapus.');
+  }
+  function cropImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var S=256,c=document.createElement('canvas');c.width=c.height=S;var m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);cb(c.toDataURL('image/jpeg',.82))};im.onerror=function(){toast('File bukan gambar yang valid.')};im.src=r.result};r.readAsDataURL(file)}
+  $('avatar-edit').addEventListener('click',function(){$('avatar-file').click()});
+  $('avatar-file').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;if(f.size>8*1024*1024){toast('Ukuran foto maksimal 8 MB.');return}cropImg(f,setAvatar)});
+  $('avatar-remove').addEventListener('click',function(){setAvatar('')});
+  function syncProducts(){
+    api('/products',DEVTOKEN?{headers:{'x-dev-token':DEVTOKEN}}:{}).then(function(d){
+      if(!d.ok||!Array.isArray(d.products))return;
+      if(d.products.length){products=d.products;try{localStorage.setItem(STORE_KEY,JSON.stringify(products))}catch(e){}}
+      else if(DEVTOKEN){pushProducts(products)}
+      renderHome();renderGrid();renderDevList();renderTrending();renderRecent();renderCollection();renderAnnouncements();
+    },function(){});
+  }
+  
+  function renderNotices(){
+    var entries=products.slice().filter(function(p){return p.createdAt}).sort(function(a,b){return b.createdAt-a.createdAt}).slice(0,8);
+    var html='<div class="notice-item"><b>Selamat datang di Oc1DvHUB</b><p>Notification Center sekarang aktif. Update katalog dan produk terbaru akan muncul di sini.</p><time>INFO • Oc1DvHUB</time></div>';
+    if(entries.length){html+=entries.map(function(p){return '<div class="notice-item"><b>Produk baru: '+esc(p.name)+'</b><p>'+esc(p.cat||'Produk')+' · '+(p.lic||'FREE')+' · '+(p.lic==='PAID'?rupiah(p.price):'Gratis')+'</p><time>'+timeAgo(p.createdAt)+'</time></div>'}).join('')}
+    var pays=[];try{pays=JSON.parse(localStorage.getItem('oc1dv_payment_requests')||'[]')}catch(e){}
+    if(pays.length){html+=pays.slice(0,5).map(function(x){return '<div class="notice-item"><b>Konfirmasi pembayaran diterima</b><p>'+esc(x.product)+' · '+rupiah(x.amount)+' · '+esc(x.status)+'</p><time>'+timeAgo(x.createdAt)+'</time></div>'}).join('')}
+    if(!entries.length&&!pays.length)html+='<div class="notice-empty">Belum ada update terbaru. Produk baru dan konfirmasi pembayaran akan muncul di sini.</div>';
+    $('notice-list').innerHTML=html;
+    var seen=0;try{seen=Number(localStorage.getItem('oc1dv_notice_seen')||0)}catch(e){}
+    var newest=entries.length?Math.max.apply(null,entries.map(function(p){return Number(p.createdAt)||0})):0;
+    $('notice-dot').style.display=(newest>seen)?'block':'none';
+  }
+  function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function cats(){
+    var set=[]; products.forEach(function(p){if(p.cat&&set.indexOf(p.cat)===-1)set.push(p.cat)});
+    return set;
+  }
+
+  /* ---- home ---- */
+  function renderHome(){
+    var freeCount=products.filter(function(p){return p.lic==='FREE'}).length;
+    var paidCount=products.filter(function(p){return p.lic==='PAID'}).length;
+    $('st-total').textContent=products.length;
+    $('st-free').textContent=freeCount;
+    $('st-paid').textContent=paidCount;
+    var views=activity.views||0,copies=activity.copies||0,total=products.length;
+    $('analytics-views').textContent=views;
+    $('analytics-clicks').textContent=copies;
+    $('home-total').textContent=total;
+    $('activity-view-label').textContent=views;
+    $('activity-copy-label').textContent=copies;
+    $('activity-free-label').textContent=freeCount;
+    $('activity-paid-label').textContent=paidCount;
+    var max=Math.max(views,copies,freeCount,paidCount,1);
+    setActivityBar('activity-view-bar',views,max);
+    setActivityBar('activity-copy-bar',copies,max);
+    setActivityBar('activity-free-bar',freeCount,Math.max(total,1));
+    setActivityBar('activity-paid-bar',paidCount,Math.max(total,1));
+    $('ring-views').style.setProperty('--progress',(views?Math.max(8,views/max*100):0)+'%');
+    $('ring-copies').style.setProperty('--progress',(copies?Math.max(8,copies/max*100):0)+'%');
+    $('ring-catalog').style.setProperty('--progress',(total?Math.max(8,total/Math.max(total,5)*100):0)+'%');
+    $('activity-rank').textContent=total===0?'Waiting for first product':total<5?'Growing collection':total<15?'Curated collection':'Hub collection established';
+    var featured=products.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)}).slice(0,3);
+    $('featured-grid').innerHTML=featured.length?featured.map(function(p){return '<article class="tl pn mini-product product-card" style="padding:0" data-featured="'+esc(p.id)+'"><div class="thumb">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'NO PREVIEW')+'</div><div class="tbody"><div class="tagrow"><span class="cat-tag">'+esc(p.cat)+'</span><span class="lic-tag '+(p.lic==='PAID'?'paid':'free')+'">'+esc(p.lic)+'</span></div><b>'+esc(p.name)+'</b><div class="product-meta"><span>◉ <strong>'+(p.views||0)+'</strong> views</span><span>↗ <strong>'+(p.uses||0)+'</strong> uses</span></div></div></article>'}).join(''):'<div class="empty"><b>Belum ada produk unggulan</b>Produk baru akan muncul di sini.</div>';
+  }
+  $('featured-grid').addEventListener('click',function(e){var card=e.target.closest('[data-featured]');if(card)openProduct(card.dataset.featured)});
+
+  /* ---- dashboard ---- */
+  function renderChips(){
+    var list=['Semua'].concat(cats());
+    $('cat-chips').innerHTML=list.map(function(c){
+      return '<button type="button" class="chip'+(c===curCat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';
+    }).join('');
+    $('cat-chips').querySelectorAll('.chip').forEach(function(ch){
+      ch.addEventListener('click',function(){curCat=ch.dataset.c;renderChips();renderGrid()});
+    });
+  }
+  function renderGrid(){
+    renderChips();
+    var query=($('product-search').value||'').toLowerCase().trim();
+    var lic=$('license-filter').value,sort=$('sort-products').value;
+    var list=products.filter(function(p){return (curCat==='Semua'||p.cat===curCat)&&(lic==='ALL'||p.lic===lic)&&(!query||[p.name,p.desc,p.cat,(p.feat||[]).join(' ')].join(' ').toLowerCase().indexOf(query)>-1)});
+    list.sort(function(a,b){if(sort==='az')return a.name.localeCompare(b.name);if(sort==='low')return (a.price||0)-(b.price||0);if(sort==='high')return (b.price||0)-(a.price||0);return (b.createdAt||0)-(a.createdAt||0)});
+    var grid=$('grid');
+    if(!list.length){grid.innerHTML='<div class="empty"><b>Belum ada produk</b>Produk yang cocok dengan pencarian akan tampil di sini.</div>';return;}
+    grid.innerHTML=list.map(function(p){
+      var feat=(p.feat||[]).map(function(f){return '<span>'+esc(f)+'</span>'}).join('');
+      return '<article class="tl pn product-card" style="padding:0" data-id="'+esc(p.id)+'">'
+        +'<div class="thumb">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy">':'<span>NO PREVIEW</span>')+'</div>'
+        +'<div class="tbody"><div class="tagrow"><span class="cat-tag">'+esc(p.cat)+'</span><span class="lic-tag '+(p.lic==='PAID'?'paid':'free')+'">'+esc(p.lic)+'</span></div>'
+        +'<b>'+esc(p.name)+'</b><p>'+esc(p.desc)+'</p>'+(feat?'<div class="feat">'+feat+'</div>':'')
+        +'<div class="product-meta"><span>◉ <strong>'+(p.views||0)+'</strong> views</span><span>↗ <strong>'+(p.uses||0)+'</strong> digunakan</span></div>'
+        +'<div class="product-meta"><span>↻ '+timeAgo(p.createdAt)+'</span></div>'
+        +'<div class="foot"><span class="price">'+(p.lic==='PAID'?rupiah(p.price):'Gratis')+'</span><button type="button" class="save-product '+(isSaved(p.id)?'saved':'')+'" data-save="'+esc(p.id)+'">'+(isSaved(p.id)?'SAVED ✓':'♡ SAVE')+'</button></div>'
+        +'<div class="actions">'+(p.lic==='PAID'?'<button type="button" class="copy-action use-action" data-payment="'+esc(p.id)+'">PAYMENT</button>':'<button type="button" class="copy-action" data-copy="'+esc(p.id)+'">COPY</button>')+'</div></div></article>'; 
+    }).join('');
+  }
+  function openProduct(id){
+    var p=products.find(function(x){return x.id===id});if(!p)return;
+    p.views=(p.views||0)+1;save(products);recordActivity('views');renderGrid();renderHome();
+    var feat=(p.feat||[]).map(function(f){return '<span>'+esc(f)+'</span>'}).join('');
+    $('detail-content').innerHTML='<div class="detail-layout"><div class="detail-image">'+(p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'NO PREVIEW')+'</div><div class="detail-content"><div class="tagrow"><span class="cat-tag">'+esc(p.cat)+'</span><span class="lic-tag '+(p.lic==='PAID'?'paid':'free')+'">'+esc(p.lic)+'</span></div><h2>'+esc(p.name)+'</h2><p>'+esc(p.desc)+'</p><strong class="price">'+(p.lic==='PAID'?rupiah(p.price):'Gratis')+'</strong><div class="detail-features">'+feat+'</div><div class="detail-stats"><div class="detail-stat"><b>'+p.views+'</b><span>Views</span></div><div class="detail-stat"><b>'+(p.uses||0)+'</b><span>Digunakan</span></div><div class="detail-stat"><b>'+timeAgo(p.createdAt)+'</b><span>Diunggah</span></div></div>'+(p.lic==='PAID'?'<button class="b k" type="button" data-detail-payment="'+esc(p.id)+'">PAYMENT</button>':'<button class="b k" type="button" data-detail-copy="'+esc(p.id)+'">COPY</button>')+ '</div></div>';
+    $('detail-modal').classList.add('on');
+  }
+  ['recent-list','collection-list','trending-list'].forEach(function(id){$(id).addEventListener('click',function(e){var sv=e.target.closest('[data-save]');if(sv){e.stopPropagation();toggleSaved(sv.dataset.save);return;}var op=e.target.closest('[data-open-product]');if(op){openProduct(op.dataset.openProduct);return;}var cp=e.target.closest('[data-copy]');if(cp){copyProduct(cp.dataset.copy);return;}var pm=e.target.closest('[data-payment]');if(pm)openPayment(pm.dataset.payment);});});
+  $('clear-history').addEventListener('click',function(){writeLocal(HISTORY_KEY,[]);renderHistory();toast('History dibersihkan.');});
+
+  $('grid').addEventListener('click',function(e){
+    var saveBtn=e.target.closest('[data-save]');if(saveBtn){e.stopPropagation();toggleSaved(saveBtn.dataset.save);return;}
+    var copy=e.target.closest('[data-copy]');if(copy){copyProduct(copy.dataset.copy);return;}
+    var payment=e.target.closest('[data-payment]');if(payment){openPayment(payment.dataset.payment);return;}
+    var use=e.target.closest('[data-use]');if(use){useProduct(use.dataset.use);return;}
+    var card=e.target.closest('[data-id]');if(card)openProduct(card.dataset.id);
+  });
+  $('detail-content').addEventListener('click',function(e){var b=e.target.closest('[data-detail-payment]');if(b){openPayment(b.dataset.detailPayment);return;}var c=e.target.closest('[data-detail-copy]');if(c){copyProduct(c.dataset.detailCopy);return;}var u=e.target.closest('[data-detail-use]');if(u)useProduct(u.dataset.detailUse)});
+  function useProduct(id){var p=products.find(function(x){return x.id===id});if(!p)return;if(!p.raw){toast('RAW link produk ini belum tersedia.');return;}p.uses=(p.uses||0)+1;addHistory(p,'Menggunakan produk');save(products);renderGrid();renderHome();renderTrending();$('detail-modal').classList.remove('on');copyText(p.raw);}
+  ['product-search','license-filter','sort-products'].forEach(function(id){$(id).addEventListener('input',renderGrid);$(id).addEventListener('change',renderGrid)});
+
+  /* ---- payment session (client-side; manual verification required) ---- */
+  var payTimer=null,payDeadline=0,payProductId=null;
+  function closePayment(){if(payTimer){clearInterval(payTimer);payTimer=null;}$('pay-modal').classList.remove('on');payProductId=null;}
+  function tickPayment(){var left=Math.max(0,Math.ceil((payDeadline-Date.now())/1000));$('pay-timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left<=0){if(payTimer){clearInterval(payTimer);payTimer=null;}$('pay-live').hidden=true;$('pay-expired-view').hidden=false;setTimeout(function(){if($('pay-modal').classList.contains('on'))closePayment()},1800);}}
+  function openPayment(id){
+    var p=products.find(function(x){return x.id===id});if(!p)return;
+    if(p.lic!=='PAID'){copyText(p.raw);return;}
+    payProductId=id;$('pay-product-name').textContent=p.name;$('pay-product-price').textContent=rupiah(p.price);$('pay-script').value=p.name;$('pay-name').value='';$('pay-confirm').checked=false;$('pay-proof').value='';$('pay-proof-preview').style.display='none';$('pay-proof-preview').removeAttribute('src');
+    $('pay-live').hidden=false;$('pay-expired-view').hidden=true;$('pay-modal').classList.add('on');
+    payDeadline=Date.now()+300000;if(payTimer)clearInterval(payTimer);tickPayment();payTimer=setInterval(tickPayment,250);
+  }
+  $('pay-cancel').addEventListener('click',closePayment);$('pay-expired-close').addEventListener('click',closePayment);
+  $('pay-modal').addEventListener('click',function(e){if(e.target===$('pay-modal'))closePayment()});
+  $('pay-proof').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    if(!f.type.startsWith('image/')){this.value='';toast('Pilih file gambar sebagai bukti pembayaran.');return;}
+    var reader=new FileReader();reader.onload=function(){$('pay-proof-preview').src=reader.result;$('pay-proof-preview').style.display='block';};reader.readAsDataURL(f);
+  });
+  $('payment-form').addEventListener('submit',function(e){
+    e.preventDefault();if(!payProductId||Date.now()>payDeadline){toast('Waktu pembayaran sudah habis.');return;}
+    if(!$('pay-confirm').checked)return;
+    var p=products.find(function(x){return x.id===payProductId});if(!p)return;
+    var proof=$('pay-proof').files&&$('pay-proof').files[0],name=$('pay-name').value.trim();
+    if(!name||!proof){toast('Isi nama dan pilih foto bukti pembayaran.');return;}
+    var request={id:'pay'+Date.now(),name:name,product:p.name,productId:p.id,amount:Number(p.price||0),proofName:proof.name,createdAt:Date.now(),status:'Menunggu verifikasi'};addHistory(p,'Mengirim konfirmasi pembayaran');
+    try{var arr=JSON.parse(localStorage.getItem('oc1dv_payment_requests')||'[]');arr.unshift(request);localStorage.setItem('oc1dv_payment_requests',JSON.stringify(arr.slice(0,30)));}catch(err){}
+    var message='Halo Admin Oc1DvHUB, saya telah melakukan pembayaran.\n\nNama: '+name+'\nProduk/Script: '+p.name+'\nNominal: '+rupiah(p.price)+'\nFile bukti: '+proof.name+'\n\nSaya telah melakukan pembayaran dengan produk ini, Terimakasih.\n\nSaya akan melampirkan foto bukti pembayaran pada chat ini.';
+    var wa='https://wa.me/6282112010221?text='+encodeURIComponent(message);
+    closePayment();renderNotices();window.location.href=wa;
+  });
+
+  /* ---- developer akses ---- */
+  var editId=null, tmpImage='';
+  function updateCatList(){
+    $('cat-list').innerHTML=cats().map(function(c){return '<option value="'+esc(c)+'">'}).join('');
+  }
+  $('lic-free').addEventListener('click',function(){setLic('FREE')});
+  $('lic-paid').addEventListener('click',function(){setLic('PAID')});
+  function setLic(lic){
+    $('lic-free').classList.toggle('on',lic==='FREE');
+    $('lic-paid').classList.toggle('on',lic==='PAID');
+    $('price-field').hidden=(lic!=='PAID');
+  }
+  var imgBusy=false,imgMode='up';
+  function isUrl(v){return /^https?:\/\/[^\s"'<>]+$/i.test(v)}
+  function imgStatus(t,bad){var el=$('img-status');el.textContent=t||'';el.style.color=bad?'#f08a97':''}
+  function showPreview(){
+    var h=tmpImage?'<img src="'+tmpImage+'" alt="">':'';
+    $('upl-preview').innerHTML=tmpImage&&imgMode==='up'?h:'Klik untuk unggah gambar (maks 100 MB)';
+    $('img-url-preview').innerHTML=tmpImage&&imgMode==='url'?h:'';
+  }
+  function setImgMode(m){
+    imgMode=m;
+    document.querySelectorAll('.img-tab').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});
+    $('upl-label').hidden=(m!=='up');$('img-url-box').hidden=(m!=='url');
+    showPreview();
+  }
+  document.querySelectorAll('.img-tab').forEach(function(b){b.addEventListener('click',function(){setImgMode(b.dataset.m)})});
+  $('f-image-url').addEventListener('input',function(){
+    var v=this.value.trim();
+    if(!v){tmpImage='';imgStatus('');}
+    else if(isUrl(v)){tmpImage=v;imgStatus('Link gambar dipakai.');}
+    else{tmpImage='';imgStatus('Link harus diawali http:// atau https://',true);}
+    showPreview();
+  });
+  function shrinkImage(file){return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){URL.revokeObjectURL(url);
+      var w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,1600/Math.max(w,h)),out='';
+      var tries=[[sc,.86],[sc,.78],[sc*.8,.72],[sc*.65,.66],[sc*.5,.6]];
+      for(var i=0;i<tries.length;i++){
+        var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*tries[i][0]));c.height=Math.max(1,Math.round(h*tries[i][0]));
+        var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+        out=c.toDataURL('image/webp',tries[i][1]);
+        if(out.indexOf('data:image/webp')!==0){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);out=c.toDataURL('image/jpeg',tries[i][1]);}
+        if(out.length<=900000)break;
+      }
+      out.length<=900000?res(out):rej(new Error('big'));
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad'))};
+    im.src=url;
+  })}
+  $('upl-label').addEventListener('click',function(e){if(e.target.tagName!=='INPUT')$('f-image').click()});
+  $('f-image').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; this.value=''; if(!f) return;
+    if(f.type.indexOf('image/')!==0){toast('File harus berupa gambar.');return}
+    if(f.size>100*1024*1024){toast('Ukuran foto maksimal 100 MB.');return}
+    imgBusy=true;imgStatus('Memproses foto...');
+    shrinkImage(f).then(function(data){
+      if(!DEVTOKEN){tmpImage=data;imgBusy=false;imgStatus('Foto siap (mode lokal, tersimpan di browser ini).');showPreview();return}
+      imgStatus('Mengunggah foto...');
+      return api('/image',{method:'POST',headers:{'x-dev-token':DEVTOKEN},body:JSON.stringify({data:data})}).then(function(d){
+        imgBusy=false;
+        if(d.ok){tmpImage=d.url;imgStatus('Foto berhasil diunggah.');}
+        else{imgStatus(d.error||'Gagal mengunggah foto.',true);}
+        showPreview();
+      },function(){imgBusy=false;imgStatus('Backend tidak terhubung, foto gagal diunggah.',true);});
+    }).catch(function(){imgBusy=false;imgStatus('Foto tidak bisa diproses. Coba foto lain atau pakai link.',true);});
+  });
+
+  function resetForm(){
+    editId=null; tmpImage='';imgBusy=false;
+    $('product-form').reset();
+    setImgMode('up');imgStatus('');
+    setLic('FREE');
+    $('submit-btn').textContent='Tambah produk';
+  }
+  function fillForm(p){
+    editId=p.id; tmpImage=p.img||'';
+    $('f-name').value=p.name; $('f-cat').value=p.cat;
+    $('f-feat').value=(p.feat||[]).join(', ');
+    $('f-desc').value=p.desc; $('f-raw').value=p.raw||'';
+    $('f-price').value=p.price||'';
+    setLic(p.lic);
+    imgBusy=false;imgStatus('');
+    if(isUrl(tmpImage)){$('f-image-url').value=tmpImage;setImgMode('url')}else{$('f-image-url').value='';setImgMode('up')}
+    $('submit-btn').textContent='Simpan perubahan';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  $('product-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(imgBusy){toast('Tunggu upload foto selesai dulu.');return}
+    var name=$('f-name').value.trim(), cat=$('f-cat').value.trim(), desc=$('f-desc').value.trim();
+    var lic=$('lic-paid').classList.contains('on')?'PAID':'FREE';
+    var price=lic==='PAID'?(parseInt($('f-price').value,10)||0):0;
+    var feat=$('f-feat').value.split(/[,\n]/).map(function(s){return s.trim()}).filter(Boolean);
+    var raw=$('f-raw').value.trim();
+    if(!name||!cat||!desc){return}
+    if(editId){
+      products=products.map(function(p){
+        return p.id===editId?Object.assign({},p,{name:name,cat:cat,lic:lic,price:price,img:tmpImage,feat:feat,desc:desc,raw:raw,updatedAt:Date.now()}):p;
+      });
+    }else{
+      products.push({id:'p'+Date.now(),name:name,cat:cat,lic:lic,price:price,img:tmpImage,feat:feat,desc:desc,raw:raw,views:0,uses:0,createdAt:Date.now()});
+    }
+    if(save(products)){
+      toast(editId?'Produk diperbarui.':'Produk ditambahkan.');
+      resetForm(); renderDevList(); updateCatList(); renderHome(); renderGrid(); renderNotices();
+    }
+  });
+
+  function renderDevList(){
+    updateCatList();
+    var list=$('dev-list');
+    if(!products.length){
+      list.innerHTML='<div class="pn" style="text-align:center;color:var(--muted);font-size:12.5px">Belum ada produk.</div>';
+      return;
+    }
+    list.innerHTML=products.map(function(p){
+      return '<div class="pn dev-item" data-id="'+p.id+'">'
+        +'<div class="thumb">'+(p.img?'<img src="'+p.img+'" alt="">':'')+'</div>'
+        +'<div class="info">'
+          +'<div class="tagrow" style="margin-bottom:4px"><span class="cat-tag">'+esc(p.cat)+'</span>'
+            +'<span class="lic-tag '+(p.lic==='PAID'?'paid':'free')+'">'+p.lic+(p.lic==='PAID'?' · '+rupiah(p.price):'')+'</span></div>'
+          +'<b>'+esc(p.name)+'</b>'
+          +'<p>'+esc(p.raw||'Belum ada link raw')+'</p>'
+        +'</div>'
+        +'<div class="actions" style="flex-direction:column">'
+          +'<button type="button" class="copy-action" data-act="copy"><span aria-hidden="true">⧉</span> COPY</button>'
+          +'<button type="button" class="icbtn edit" data-act="edit" title="Edit">&#9998;</button>'
+          +'<button type="button" class="icbtn" data-act="del" title="Hapus">&times;</button>'
+        +'</div>'
+      +'</div>';
+    }).join('');
+  }
+  $('dev-list').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-act]'); if(!btn) return;
+    var item=e.target.closest('.dev-item'); var id=item.dataset.id;
+    var p=products.find(function(x){return x.id===id});
+    if(btn.dataset.act==='copy'){copyText(p?p.raw:'')}
+    else if(btn.dataset.act==='edit'){fillForm(p)}
+    else if(btn.dataset.act==='del'){
+      if(confirm('Hapus produk "'+p.name+'"?')){
+        products=products.filter(function(x){return x.id!==id});
+        save(products); renderDevList(); updateCatList(); renderHome(); renderGrid(); renderNotices();
+        toast('Produk dihapus.');
+      }
+    }
+  });
+
+  /* ---- pengaturan ---- */
+  function renderSettings(){ $('set-total').textContent=products.length; }
+  $('btn-reset').addEventListener('click',function(){
+    if(confirm('Hapus semua data produk di browser ini? Tindakan ini tidak bisa dibatalkan.')){
+      localStorage.removeItem(STORE_KEY);
+      products=load();
+      renderSettings(); renderHome(); renderGrid(); renderDevList(); renderNotices();
+      toast('Data direset.');
+    }
+  });
+
+  syncProducts();
+  /* ---- init ---- */
+  renderHome(); renderGrid(); renderDevList(); renderSettings(); renderNotices();renderTrending();renderRecent();renderCollection();renderHistory();renderAnnouncements();renderVerification();renderProfile();
+})();
+
+/* ===== ULTRA UI UPGRADE JS ===== */
+(function(){try{
+ var sel='.tl,.catalog-row,.timeline-row,.notice-item';
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08}):null;
+ var n=0;
+ function reveal(root){(root.querySelectorAll?root.querySelectorAll(sel):[]).forEach(function(el){
+  if(el.dataset.rv)return;el.dataset.rv=1;
+  if(!io){return}
+  el.style.setProperty('--d',((n++%6)*.06)+'s');el.classList.add('rv');io.observe(el)})}
+ reveal(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.matches&&x.matches(sel)&&!x.dataset.rv){reveal({querySelectorAll:function(){return[x]}})}reveal(x)}})})}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.product-card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+}catch(err){console.warn(err)}})();
+
+(function(){try{var v=document.getElementById('welcome-video');if(!v)return;v.muted=true;v.loop=true;
+ function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+ go();v.addEventListener('canplay',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
+ ['touchstart','click','scroll'].forEach(function(ev){document.addEventListener(ev,go,{once:true,passive:true})});
+}catch(e){}})();
+</script>
+</body>
+</html>
